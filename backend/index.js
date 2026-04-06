@@ -14,6 +14,12 @@ const openai = new OpenAI({
 });
 
 app.post('/api/friendly-transform', async (req, res) => {
+  const clientKey = req.headers['x-api-key'];
+
+  if (!clientKey || clientKey !== process.env.APP_API_KEY) {
+    return res.status(401).json({ error: 'Unauthorized: Invalid API Key' });
+  }
+
   try {
     const { text } = req.body;
 
@@ -35,5 +41,5 @@ app.post('/api/friendly-transform', async (req, res) => {
   }
 });
 
-const PORT = process.env.BACKEND_PORT || 3001;
+const PORT = process.env.APP_PORT || 3001;
 app.listen(PORT, () => console.log(`Backend server: http://localhost:${PORT}`));

@@ -6,12 +6,18 @@ function App() {
   const [result, setResult] = useState('');
   const [loading, setLoading] = useState(false);
 
+  const apiUrl = import.meta.env.VITE_API_URL;
+  const apiKey = import.meta.env.VITE_API_KEY;
+
   const handleTransform = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:3001/api/friendly-transform', {
+      const response = await fetch(apiUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey
+      },
         body: JSON.stringify({ text }),
       });
       const data = await response.json();
