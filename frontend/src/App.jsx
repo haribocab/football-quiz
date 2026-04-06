@@ -6,13 +6,13 @@ function App() {
   const [result, setResult] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const apiUrl = import.meta.env.VITE_API_URL;
+  const apiEnd = import.meta.env.VITE_API_ENDPOINT;
   const apiKey = import.meta.env.VITE_API_KEY;
 
   const handleTransform = async () => {
     setLoading(true);
     try {
-      const response = await fetch(apiUrl, {
+      const response = await fetch(apiEnd, {
         method: 'POST',
         headers: { 
         'Content-Type': 'application/json',
