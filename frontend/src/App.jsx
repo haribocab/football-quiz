@@ -6,7 +6,7 @@ function App() {
   const [result, setResult] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const apiEnd = import.meta.env.VITE_API_ENDPOINT;
+  const apiEnd = import.meta.env.VITE_API_URL;
   const apiKey = import.meta.env.VITE_API_KEY;
 
   const handleTransform = async () => {

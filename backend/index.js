@@ -36,8 +36,16 @@ app.post('/api/friendly-transform', async (req, res) => {
 
     res.json({ result: completion.choices[0].message.content });
   } catch (error) {
-    console.error('OpenAI Error:', error);
-    res.status(500).json({ error: 'Failed to call the api request' });
+    console.error('OpenAI API Error:', {
+      status: error.status,
+      message: error.message,
+      code: error.code,
+      type: error.type
+    });
+
+    res.status(500).json({
+      error: error.message || 'OpenAI API request failed'
+    });
   }
 });
 
