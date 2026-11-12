@@ -6,7 +6,7 @@ function App() {
   const [result, setResult] = useState('');
   const [loading, setLoading] = useState(false);
   const [friendliness, setFriendliness] = useState("middle");
-  const [style, setStyle] = useState("neutral");
+  const [style, setStyle] = useState("natural");
   const [tone, setTone] = useState("neutral");
 
   const apiEnd = import.meta.env.VITE_API_URL;
@@ -103,7 +103,7 @@ return (
         </h3>
 
         <div className="grid grid-cols-3 gap-3">
-          {["cool", "neutral", "warm"].map((option) => (
+          {["cool", "natural", "warm"].map((option) => (
             <button
               key={option}
               type="button"

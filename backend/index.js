@@ -64,7 +64,7 @@ app.post('/api/friendly-transform', async (req, res) => {
         Do not always use hearts or smiling faces.
 
       `;
-    } else if (style === "neutral") {
+    } else if (style === "natural") {
       stylePrompt = `
         EMOJI STYLE: NATURAL & BALANCED
 
